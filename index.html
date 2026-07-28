@@ -9,25 +9,25 @@
 <body>
     <div class="container">
         <h1>為替換金レート比較ツール</h1>
-        <p class="description">海外の両替所で換金する際、為替相場（仲値）と比較してどれくらい損しているかを確認できます。</p>
+        <p class="description">海外の両替所で換金する際、為替相場（仲値）と比較してどれくらい損しているかを確認できます。<br>※ レートはすべて「1円 = ○外貨」の形式で入力してください。</p>
 
         <div class="input-section">
             <div class="input-group">
                 <label for="midRate">為替相場（仲値）</label>
-                <input type="number" id="midRate" placeholder="例: 150.00" step="0.01">
-                <span class="hint">ニュース等で報道されるレート</span>
+                <input type="number" id="midRate" placeholder="例: 0.0067" step="0.0001">
+                <span class="hint">1円 = ○外貨（ニュース等で報道されるレート）</span>
             </div>
 
             <div class="input-group">
-                <label for="sellRate">Sell（売りレート）</label>
-                <input type="number" id="sellRate" placeholder="例: 147.50" step="0.01">
-                <span class="hint">外貨を売る（円に戻す）ときのレート</span>
+                <label for="buyingRate">BUYING（換金所の買いレート）</label>
+                <input type="number" id="buyingRate" placeholder="例: 0.0064" step="0.0001">
+                <span class="hint">1円 = ○外貨 ／ 換金所があなたの外貨を買う＝あなたが外貨を売って円を得る</span>
             </div>
 
             <div class="input-group">
-                <label for="buyRate">Buy（買いレート）</label>
-                <input type="number" id="buyRate" placeholder="例: 152.50" step="0.01">
-                <span class="hint">外貨を買う（円から外貨へ）ときのレート</span>
+                <label for="sellingRate">SELLING（換金所の売りレート）</label>
+                <input type="number" id="sellingRate" placeholder="例: 0.0070" step="0.0001">
+                <span class="hint">1円 = ○外貨 ／ 換金所があなたに外貨を売る＝あなたが円を払って外貨を得る</span>
             </div>
 
             <button id="calculateBtn" onclick="calculate()">計算する</button>
@@ -38,54 +38,56 @@
 
             <div class="result-cards">
                 <div class="result-card sell-card">
-                    <h3>外貨 → 円（Sell）</h3>
+                    <h3>あなたが外貨を売る（BUYING）</h3>
+                    <p class="card-description">換金所があなたの外貨を買い取るレート</p>
                     <div class="rate-comparison">
                         <div class="rate-item">
-                            <span class="rate-label">為替相場</span>
+                            <span class="rate-label">為替相場（1円）</span>
                             <span class="rate-value" id="midRateDisplay">-</span>
                         </div>
                         <div class="rate-item">
-                            <span class="rate-label">Sellレート</span>
-                            <span class="rate-value" id="sellRateDisplay">-</span>
+                            <span class="rate-label">BUYINGレート（1円）</span>
+                            <span class="rate-value" id="buyingRateDisplay">-</span>
                         </div>
                     </div>
                     <div class="loss-display">
-                        <span class="loss-label">差額（1単位あたり）</span>
-                        <span class="loss-value" id="sellDiff">-</span>
+                        <span class="loss-label">差額（1円あたり）</span>
+                        <span class="loss-value" id="buyingDiff">-</span>
                     </div>
                     <div class="loss-display highlight">
                         <span class="loss-label">損失率</span>
-                        <span class="loss-value" id="sellLoss">-</span>
+                        <span class="loss-value" id="buyingLoss">-</span>
                     </div>
-                    <div class="example" id="sellExample"></div>
+                    <div class="example" id="buyingExample"></div>
                 </div>
 
                 <div class="result-card buy-card">
-                    <h3>円 → 外貨（Buy）</h3>
+                    <h3>あなたが外貨を買う（SELLING）</h3>
+                    <p class="card-description">換金所があなたに外貨を売るレート</p>
                     <div class="rate-comparison">
                         <div class="rate-item">
-                            <span class="rate-label">為替相場</span>
+                            <span class="rate-label">為替相場（1円）</span>
                             <span class="rate-value" id="midRateDisplay2">-</span>
                         </div>
                         <div class="rate-item">
-                            <span class="rate-label">Buyレート</span>
-                            <span class="rate-value" id="buyRateDisplay">-</span>
+                            <span class="rate-label">SELLINGレート（1円）</span>
+                            <span class="rate-value" id="sellingRateDisplay">-</span>
                         </div>
                     </div>
                     <div class="loss-display">
-                        <span class="loss-label">差額（1単位あたり）</span>
-                        <span class="loss-value" id="buyDiff">-</span>
+                        <span class="loss-label">差額（1円あたり）</span>
+                        <span class="loss-value" id="sellingDiff">-</span>
                     </div>
                     <div class="loss-display highlight">
                         <span class="loss-label">損失率</span>
-                        <span class="loss-value" id="buyLoss">-</span>
+                        <span class="loss-value" id="sellingLoss">-</span>
                     </div>
-                    <div class="example" id="buyExample"></div>
+                    <div class="example" id="sellingExample"></div>
                 </div>
             </div>
 
             <div class="spread-section">
-                <h3>スプレッド（Sell - Buy の差）</h3>
+                <h3>スプレッド（SELLING - BUYING の差）</h3>
                 <div class="spread-value" id="spreadValue">-</div>
                 <div class="spread-percent" id="spreadPercent">-</div>
             </div>

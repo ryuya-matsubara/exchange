@@ -144,6 +144,14 @@ button:active {
 
 .result-card h3 {
     font-size: 1rem;
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: none;
+}
+
+.card-description {
+    font-size: 0.75rem;
+    color: #708090;
     margin-bottom: 14px;
     padding-bottom: 10px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
