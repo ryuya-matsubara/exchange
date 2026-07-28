@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>為替換金レート比較ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>為替換金レート比較ツール</h1>
+        <p class="description">海外の両替所で換金する際、為替相場（仲値）と比較してどれくらい損しているかを確認できます。</p>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="midRate">為替相場（仲値）</label>
+                <input type="number" id="midRate" placeholder="例: 150.00" step="0.01">
+                <span class="hint">ニュース等で報道されるレート</span>
+            </div>
+
+            <div class="input-group">
+                <label for="sellRate">Sell（売りレート）</label>
+                <input type="number" id="sellRate" placeholder="例: 147.50" step="0.01">
+                <span class="hint">外貨を売る（円に戻す）ときのレート</span>
+            </div>
+
+            <div class="input-group">
+                <label for="buyRate">Buy（買いレート）</label>
+                <input type="number" id="buyRate" placeholder="例: 152.50" step="0.01">
+                <span class="hint">外貨を買う（円から外貨へ）ときのレート</span>
+            </div>
+
+            <button id="calculateBtn" onclick="calculate()">計算する</button>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>計算結果</h2>
+
+            <div class="result-cards">
+                <div class="result-card sell-card">
+                    <h3>外貨 → 円（Sell）</h3>
+                    <div class="rate-comparison">
+                        <div class="rate-item">
+                            <span class="rate-label">為替相場</span>
+                            <span class="rate-value" id="midRateDisplay">-</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">Sellレート</span>
+                            <span class="rate-value" id="sellRateDisplay">-</span>
+                        </div>
+                    </div>
+                    <div class="loss-display">
+                        <span class="loss-label">差額（1単位あたり）</span>
+                        <span class="loss-value" id="sellDiff">-</span>
+                    </div>
+                    <div class="loss-display highlight">
+                        <span class="loss-label">損失率</span>
+                        <span class="loss-value" id="sellLoss">-</span>
+                    </div>
+                    <div class="example" id="sellExample"></div>
+                </div>
+
+                <div class="result-card buy-card">
+                    <h3>円 → 外貨（Buy）</h3>
+                    <div class="rate-comparison">
+                        <div class="rate-item">
+                            <span class="rate-label">為替相場</span>
+                            <span class="rate-value" id="midRateDisplay2">-</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">Buyレート</span>
+                            <span class="rate-value" id="buyRateDisplay">-</span>
+                        </div>
+                    </div>
+                    <div class="loss-display">
+                        <span class="loss-label">差額（1単位あたり）</span>
+                        <span class="loss-value" id="buyDiff">-</span>
+                    </div>
+                    <div class="loss-display highlight">
+                        <span class="loss-label">損失率</span>
+                        <span class="loss-value" id="buyLoss">-</span>
+                    </div>
+                    <div class="example" id="buyExample"></div>
+                </div>
+            </div>
+
+            <div class="spread-section">
+                <h3>スプレッド（Sell - Buy の差）</h3>
+                <div class="spread-value" id="spreadValue">-</div>
+                <div class="spread-percent" id="spreadPercent">-</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
