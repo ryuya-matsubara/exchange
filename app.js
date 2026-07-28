@@ -87,6 +87,9 @@ function calculate() {
     document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ボタンクリックで計算実行
+document.getElementById('calculateBtn').addEventListener('click', calculate);
+
 // Enterキーでも計算実行
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') {
